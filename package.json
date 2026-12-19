@@ -1,0 +1,8 @@
+{
+  "name": "river-civilization",
+  "version": "1.0.0",
+  "private": true,
+  "description": "大河文明 · 可复现的三千年河流聚落模拟",
+  "scripts": { "test": "node --test", "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

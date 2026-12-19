@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大河文明 · River Civilization</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><i data-art="logo"></i><div><h1>大河文明</h1><small>RIVER CIVILIZATION</small></div></div>
+ <div class="metrics">
+  <div><i data-art="people"></i><div>总人口<strong id="population"></strong></div></div>
+  <div><i data-art="city"></i><div>城市数量<strong id="cities"></strong></div></div>
+  <div><i data-art="farm"></i><div>灌溉农田<strong id="farms"></strong></div></div>
+ </div>
+ <div class="actions">
+ <form id="seedForm" title="输入种子，回车生成流域"><label for="seed">种子</label><input id="seed" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" id="dice" title="随机种子" aria-label="随机种子" data-icon="dice"></button></form>
+ <button id="share" title="复制当前年份链接" aria-label="复制链接" data-icon="link"></button>
+ <button id="help" title="模拟说明" aria-label="模拟说明" data-icon="help"></button>
+ </div>
+</header>
+<main>
+ <section id="map">
+  <canvas id="world" aria-label="河流文明地图，可拖动和缩放"></canvas>
+  <div id="labels"></div>
+  <nav>
+   <div class="panel stack"><button data-icon="plus" id="plus" aria-label="放大"></button><button data-icon="minus" id="minus" aria-label="缩小"></button></div>
+   <button class="panel" id="home" title="复位地图" aria-label="复位地图" data-icon="focus"></button>
+   <button class="panel" id="layers" title="图层" aria-label="图层" data-icon="layers"></button>
+   <div class="panel" id="options" hidden><label><input type="checkbox" checked value="label">地名</label><label><input type="checkbox" checked value="farm">农田</label><label><input type="checkbox" checked value="road">道路</label></div>
+  </nav>
+  <div id="weather" class="panel" hidden></div>
+  <div id="legend" class="panel"><span><i data-art="village"></i>聚落</span><span><i data-art="town"></i>城镇</span><span><i data-art="city"></i>城市</span><span><i data-art="farm"></i>农田</span></div>
+  <button id="expand" class="panel" hidden data-icon="chart" title="展开面板" aria-label="展开面板"></button>
+ </section>
+ <aside class="panel">
+  <div id="stats">
+   <div class="heading"><i data-art="graph"></i><h2>文明趋势</h2><button id="collapse" data-icon="right" title="收起面板" aria-label="收起面板"></button></div>
+   <div class="keys"><span>总人口</span><span>最大城市人口</span></div>
+   <div class="plot"><canvas id="chart" aria-label="人口与最大城市规模双轴图，点击定位年份"></canvas><div id="tip" hidden></div></div>
+  </div>
+  <div id="journal">
+   <div class="heading"><i data-art="scroll"></i><h2>大事记</h2><button id="filter">全部 <i data-icon="down"></i></button></div>
+   <div id="events"></div>
+  </div>
+ </aside>
+ <footer class="panel">
+  <div id="yearBox">第 <strong id="year"></strong> 年</div>
+  <div id="controls"><button id="reset" data-icon="reset" aria-label="回到第零年" title="回到起点"></button><button id="play" aria-label="播放" data-icon="play"></button><button id="step" aria-label="前进十年" title="前进十年" data-icon="step"></button><button id="speed" title="切换速度">1×</button></div>
+  <div id="timeline"><div id="marks"></div><input type="range" min="0" max="300" value="0" id="scrub" aria-label="文明年份"><div id="ticks"></div></div>
+ </footer>
+</main>
+<dialog id="details" class="panel"></dialog><div id="toast" class="panel" hidden></div>
+<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>
